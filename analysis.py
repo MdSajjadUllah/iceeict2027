@@ -180,14 +180,16 @@ def figure():
                          "font.size": 7.5, "axes.titlesize": 7.5, "legend.fontsize": 7, "legend.frameon": False,
                          "xtick.labelsize": 7, "ytick.labelsize": 7,
                          "axes.spines.top": False, "axes.spines.right": False})
-    fig, (a, b) = plt.subplots(2, 1, figsize=(3.45, 3.6), layout="constrained")
+    fig, (a, b) = plt.subplots(2, 1, figsize=(3.45, 3.1), layout="constrained")
     n = np.logspace(np.log10(3), np.log10(2e4), 200)
     for d, ls, c, mk in (("X-ray", "-", "#0072B2", "o"), ("Fundus", "--", "#D55E00", "s")):
         k = (S[d].max() - S[d].min()) / S[d].mean()
         a.loglog(n, np.exp(k / n) - 1, ls, color=c, lw=1.3, label=d)
         a.plot(N[d], np.exp(k / N[d]) - 1, mk, color=c, ms=5)
-        a.annotate(rf"$n_k={N[d]}$", (N[d], np.exp(k / N[d]) - 1), xytext=(-5, -4), textcoords="offset points",
-                   ha="right", va="top", fontsize=7)
+        up = d == "X-ray"              # one label above its marker, one below
+        a.annotate(rf"$n_k={N[d]}$", (N[d], np.exp(k / N[d]) - 1), xytext=(4, 7) if up else (-5, -3),
+                   textcoords="offset points", ha="left" if up else "right",
+                   va="bottom" if up else "top", fontsize=7)
     a.set(xlabel=r"Client size $n_k$", ylabel=r"$\epsilon_{\max}/\epsilon_{\min}-1$", ylim=(2e-5, 2),
           title=r"(a) Sum normalization, $\beta=1$")
     a.legend(loc="upper right")
