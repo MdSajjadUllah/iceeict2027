@@ -1,21 +1,4 @@
-"""
-Analysis code, ICEEICT 2027 paper 2126
-Adaptive Privacy-Budget Allocation in Federated Medical Imaging:
-A Technical Analysis of Normalization and Privacy Accounting
 
-Run:    python analysis.py          (about one minute, no GPU)
-Needs:  numpy, scipy, matplotlib, and ssim_scores.csv in the same folder
-Writes: results.txt, table_client_size.csv, table_normalization.csv,
-        table_subsampling.csv, fig1.pdf, fig1.png
-
-Input: ssim_scores.csv holds the 100 SSIM values per dataset read from the
-published Figs. 3 and 4 of Zheng et al., Sensors 25(9):2847, 2025, by locating
-each marker centre in the embedded image and scaling it to the axes.
-
-No model is trained and no attack is run. beta is the parameter that Zheng et
-al. call alpha. Every epsilon below holds only for the mechanism named beside
-it; none is an audit of the original implementation.
-"""
 import csv
 from pathlib import Path
 import numpy as np
@@ -25,7 +8,7 @@ from scipy.stats import norm
 
 try:
     HERE = Path(__file__).resolve().parent
-except NameError:                      # pasted into a notebook cell
+except NameError:                      
     HERE = Path.cwd()
 
 BETAS = (0.5, 1.0, 2.0)
